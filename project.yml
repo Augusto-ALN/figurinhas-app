@@ -11,11 +11,12 @@ targets:
       - path: Figurinhas
         excludes:
           - Resources
-    resources:
       - path: Figurinhas/Resources/pack1
         type: folder
+        buildPhase: resources
       - path: Figurinhas/Resources/pack2
         type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.figurinhas.app

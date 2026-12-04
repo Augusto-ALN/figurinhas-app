@@ -28,6 +28,13 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
 
+      - name: Verificar recursos no app
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "Figurinhas.app" | head -n 1)
+          ls -R "$APP" | head -n 80
+          test -f "$APP/pack1/tray.png"
+          test -f "$APP/pack2/tray.png"
+
       - name: Empacotar .ipa
         run: |
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "Figurinhas.app" | head -n 1)
